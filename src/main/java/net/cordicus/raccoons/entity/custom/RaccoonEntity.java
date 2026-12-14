@@ -10,9 +10,9 @@ import net.cordicus.raccoons.item.component.RaccoonsRabiesComponents;
 import net.cordicus.raccoons.sounds.RaccoonsRabiesSounds;
 import net.minecraft.ChatFormatting;
 //? <26.2
-import net.minecraft.advancements.CriteriaTriggers;
+//import net.minecraft.advancements.CriteriaTriggers;
 //? >=26.2
-//import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 //? if >=1.21.1
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -35,7 +35,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 //? if >1.21.1
-//import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
@@ -61,12 +61,12 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 //? if >=1.21.11 {
-/*import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-*///? }
+//? }
 //? if >=1.21.1
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.phys.Vec3;
@@ -74,27 +74,27 @@ import org.jetbrains.annotations.Nullable;
 //? if <=1.20.4 {
 /*import net.minecraft.world.level.GameRules;
  *///? } else if <=1.21.4 {
-import software.bernie.geckolib.animatable.GeoAnimatable;
+/*import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.PlayState;
 import net.minecraft.world.level.GameRules;
-//? }
+*///? }
 //? <26.1 {
 
-//?if >=1.21.11
-//import software.bernie.geckolib.animatable.manager.AnimatableManager;
+/*//?if >=1.21.11
+import software.bernie.geckolib.animatable.manager.AnimatableManager;
 //? if >1.20.4
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 //? if <=1.20.4 {
-/*
+/^
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.object.PlayState;
-*///? } else {
+^///? } else {
 import software.bernie.geckolib.animation.AnimationController;
 //? }
 import software.bernie.geckolib
@@ -103,16 +103,16 @@ import software.bernie.geckolib
         .animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 //? if >=1.21.4
-//import software.bernie.geckolib.animatable.GeoEntity;
-//? } else {
-/*import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.GeoEntity;
+*///? } else {
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animatable.GeoEntity;
 import com.geckolib.animation.RawAnimation;
 import com.geckolib.util.GeckoLibUtil;
 import com.geckolib.animatable.manager.AnimatableManager;
-*///? }
+//? }
 
 import java.util.Map;
 import java.util.UUID;
@@ -153,21 +153,21 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
 
     @Override
     //? if <=1.21.4
-    public void readAdditionalSaveData(CompoundTag nbt) {
+    //public void readAdditionalSaveData(CompoundTag nbt) {
         //? if >=1.21.11
-        //protected void readAdditionalSaveData(ValueInput nbt) {
+        protected void readAdditionalSaveData(ValueInput nbt) {
         super.readAdditionalSaveData(nbt);
         int type = nbt.getInt("Type")
                 //? if >=1.21.11
-                //.get()
+                .get()
                 ;
         this.setRaccoonType(type);
     }
     @Override
     //? if <=1.21.4
-    public void addAdditionalSaveData(CompoundTag nbt) {
+    //public void addAdditionalSaveData(CompoundTag nbt) {
         //? if >=1.21.11
-        //protected void addAdditionalSaveData(ValueOutput nbt) {
+        protected void addAdditionalSaveData(ValueOutput nbt) {
         super.addAdditionalSaveData(nbt);
         nbt.putInt("Type", this.getRaccoonType());
     }
@@ -235,7 +235,7 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
 
 
     //? if <=1.21.4 {
-    protected <E extends RaccoonEntity> PlayState raccoonAnimController(final software.bernie.geckolib
+    /*protected <E extends RaccoonEntity> PlayState raccoonAnimController(final software.bernie.geckolib
             //? if <=1.20.4
             //.core
             .animation.AnimationState<E> event) {
@@ -247,8 +247,8 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
         }
         return event.setAndContinue(IDLE);
     }
-    //? } else {
-    /*protected AnimationController.AnimationStateHandler<RaccoonEntity> raccoonAnimController() {
+    *///? } else {
+    protected AnimationController.AnimationStateHandler<RaccoonEntity> raccoonAnimController() {
         return test -> {
             if (test.animatable().isInSittingPose()) {
                 return test.setAndContinue(SIT);
@@ -258,14 +258,14 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
             return test.setAndContinue(IDLE);
         };
     }
-    *///? }
+    //? }
 
     @Override
     public void registerControllers(final AnimatableManager.ControllerRegistrar controllers) {
         //? if <=1.21.4
-        controllers.add(new AnimationController<>(this, "raccoon", 5, this::raccoonAnimController));
+        //controllers.add(new AnimationController<>(this, "raccoon", 5, this::raccoonAnimController));
         //? if >1.21.4
-        //controllers.add(new AnimationController<>(raccoonAnimController()));
+        controllers.add(new AnimationController<>(raccoonAnimController()));
     }
 
 
@@ -282,7 +282,7 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
         float f = this.getPose() == Pose.STANDING ? Math.min(posDelta * 6.0F, 1.0F): 0.0f;
         this.walkAnimation.update(f, 0.2F
                 //? if >1.21.1
-                //, 1f
+                , 1f
         );
     }
 
@@ -331,9 +331,9 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
     //? if >1.20.4 {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty,
                                         //? if >1.21.1
-                                        //EntitySpawnReason spawnReason
+                                        EntitySpawnReason spawnReason
                                         //? if <=1.21.1
-                                        MobSpawnType spawnReason
+                                        //MobSpawnType spawnReason
             , @Nullable SpawnGroupData entityData) {
         //? }
         this.setRaccoonType(this.getRandomRaccoonType());
@@ -370,9 +370,9 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
 
     public static AttributeSupplier.Builder createRaccoonAttributes() {
         //? if >1.21.1
-        //return Animal.createAnimalAttributes()
+        return Animal.createAnimalAttributes()
                 //? if <=1.21.1
-                return Animal.createMobAttributes()
+                //return Animal.createMobAttributes()
                 .add(Attributes.ATTACK_DAMAGE, 4.0f)
                 .add(Attributes.MOVEMENT_SPEED, 0.3f)
                 .add(Attributes.MAX_HEALTH, 8.0f)
@@ -410,9 +410,9 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
 
     public boolean isAngryAtAllPlayers(ServerLevel world) {
         //? if <1.21.11
-        return world.getGameRules().getBoolean(GameRules.RULE_UNIVERSAL_ANGER) && this.isAngry() && this.getPersistentAngerTarget() == null;
+        //return world.getGameRules().getBoolean(GameRules.RULE_UNIVERSAL_ANGER) && this.isAngry() && this.getPersistentAngerTarget() == null;
         //? if >=1.21.11
-        //return world.getGameRules().get(GameRules.UNIVERSAL_ANGER) && this.isAngry() && this.getPersistentAngerTarget() == null;
+        return world.getGameRules().get(GameRules.UNIVERSAL_ANGER) && this.isAngry() && this.getPersistentAngerTarget() == null;
     }
 
     @Override
@@ -427,7 +427,7 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
 
                 //? if <=1.21.4 {
 
-                CompoundTag nbt = new CompoundTag();
+                /*CompoundTag nbt = new CompoundTag();
                 this.saveWithoutId(nbt);
                 this.addAdditionalSaveData(nbt);
                 if (this.isTame()) { // keeping this just in case :p
@@ -435,8 +435,8 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
                 }
                 String ownerUuid = (this.isTame() && this.getOwnerUUID() != null) ? this.getOwnerUUID().toString() : ""; // preserved entity nbt and essential raccoon entity data are now stored separately for convenience and optimization reasons
 
-                //? } else {
-                /*TagValueOutput tagValueOutput = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, player.registryAccess());
+                *///? } else {
+                TagValueOutput tagValueOutput = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, player.registryAccess());
 
                 saveWithoutId(tagValueOutput);
                 addAdditionalSaveData(tagValueOutput);
@@ -444,7 +444,7 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
 
                 String ownerUuid = (this.isTame() && getOwnerReference() != null) ? getOwnerReference().getUUID().toString() : "";
 
-                *///? }
+                //? }
 
 
                 RaccoonsRabiesComponents.RACCOON_HELD_DATA.set(handStack, new RaccoonHandheldDataComponent(this.getRaccoonType(), ownerUuid, this.isBaby()));
@@ -565,9 +565,9 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
                 serverWorld.addFreshEntityWithPassengers(raccoonEntity);
                 this.level.broadcastEntityEvent(this.animal, EntityEvent.IN_LOVE_HEARTS);
                 //? if <1.21.11
-                if (this.level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+                //if (this.level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
                 //? if >=1.21.11
-                //if (this.level.getGameRules().get(GameRules.MOB_DROPS).booleanValue()) {
+                if (this.level.getGameRules().get(GameRules.MOB_DROPS).booleanValue()) {
                     this.level
                             .addFreshEntity(new ExperienceOrb(this.level, this.animal.getX(), this.animal.getY(), this.animal.getZ(), this.animal.getRandom().nextInt(7) + 1));
                 }
@@ -585,24 +585,28 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
         int childType = getWeightedRaccoonType(this.getRaccoonType(), ((RaccoonEntity) passiveEntity).getRaccoonType());
         RaccoonEntity raccoonEntity = (RaccoonEntity) RREntityTypes.RACCOON.create(serverWorld
                 //? >1.21.1
-                //, EntitySpawnReason.BREEDING
+                , EntitySpawnReason.BREEDING
         );
         if (raccoonEntity != null) {
             raccoonEntity.setRaccoonType(childType);
-            //? if <=1.21.4
-            UUID uUID = this.getOwnerUUID();
-            //? if >=1.21.11
-            //UUID uUID = this.getOwnerReference().getUUID();
+            //? if <=1.21.4 {
+            /*UUID uUID = this.getOwnerUUID();
             if (uUID != null) {
+            *///? }
+            //? if >=1.21.11 {
+            if (getOwnerReference() != null) {
+                UUID uUID = this.getOwnerReference().getUUID();
+            //? }
 
                 //? if <=1.21.4
-                raccoonEntity.setOwnerUUID(uUID);
+                //raccoonEntity.setOwnerUUID(uUID);
                 //? if >=1.21.11
-                //raccoonEntity.setOwnerReference(EntityReference.of(uUID));
+                raccoonEntity.setOwnerReference(EntityReference.of(uUID));
                 raccoonEntity.setTame(true
                         //? if >=1.21.1
                         , true
                 );
+
             }
         }
         return raccoonEntity;
@@ -614,7 +618,7 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
     }
 
     //? if <=1.21.4 {
-    @Override
+    /*@Override
     public int getRemainingPersistentAngerTime() {
         return this.entityData.get(ANGER_TIME);
     }
@@ -639,8 +643,8 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
     public void startPersistentAngerTimer() {
         this.setRemainingPersistentAngerTime(ANGER_TIME_RANGE.sample(this.random));
     }
-    //? } else {
-    /*@Override
+    *///? } else {
+    @Override
     public long getPersistentAngerEndTime() {
         return this.entityData.get(ANGER_TIME);
     }
@@ -652,11 +656,13 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
 
     @Override
     public @Nullable EntityReference<LivingEntity> getPersistentAngerTarget() {
+        if (angryAt == null) return null;
         return EntityReference.of(angryAt);
     }
 
     @Override
     public void setPersistentAngerTarget(@Nullable EntityReference<LivingEntity> entityReference) {
+        if (entityReference == null) return;
         angryAt = entityReference.getUUID();
     }
 
@@ -665,7 +671,7 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
         setPersistentAngerEndTime(ANGER_TIME_RANGE.sample(random));
     }
 
-    *///? }
+    //? }
 
 
 
@@ -683,7 +689,10 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
         if(this.getRaccoonType() == 1){
-            return SoundEvents.AMETHYST_BLOCK_STEP;
+            //? if <26.4
+            //return SoundEvents.AMETHYST_BLOCK_STEP;
+            //? >=26.4
+            return SoundEvents.AMETHYST_BLOCK_CHIME;
         }
         return RaccoonsRabiesSounds.ENTITY_RACCOON_HURT;
     }
@@ -692,15 +701,18 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
     @Override
     protected SoundEvent getDeathSound() {
         if(this.getRaccoonType() == 1){
-            return SoundEvents.AMETHYST_BLOCK_BREAK;
+            //? if <26.4
+            //return SoundEvents.AMETHYST_BLOCK_STEP;
+            //? >=26.4
+            return SoundEvents.AMETHYST_BLOCK_CHIME;
         }
         return RaccoonsRabiesSounds.ENTITY_RACCOON_DEATH;
     }
 
     //? if >1.21.1
-    //public boolean hurtServer(ServerLevel world, DamageSource source, float amount) { // owner cannot hit their own raccoons
+    public boolean hurtServer(ServerLevel world, DamageSource source, float amount) { // owner cannot hit their own raccoons
         //? if <=1.21.1
-        public boolean hurt(DamageSource source, float amount) {
+        //public boolean hurt(DamageSource source, float amount) {
         if (source.getEntity() instanceof Player player && this.isTame()) {
             if (this.getOwner() != null && player.equals(this.getOwner()) && !player.getMainHandItem().is(RaccoonsRabiesTags.HITTABLE)) {
                 return false;
@@ -708,8 +720,8 @@ public class RaccoonEntity extends TamableAnimal implements NeutralMob, GeoEntit
         }
 
         //? if >1.21.1
-        //return super.hurtServer(world, source, amount);
+        return super.hurtServer(world, source, amount);
         //? if <=1.21.1
-        return super.hurt(source, amount);
+        //return super.hurt(source, amount);
     }
 }

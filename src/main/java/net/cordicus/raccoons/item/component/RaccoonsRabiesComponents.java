@@ -12,7 +12,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.SpawnEggItem;
 //? }
 //? if >=1.21.11
-//import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.world.item.component.TypedEntityData;
 
 public class RaccoonsRabiesComponents {
 
@@ -21,11 +21,11 @@ public class RaccoonsRabiesComponents {
             new PPComponentOrNBT<PPTypedEntityData<EntityType<?>>>(
                     "racooon_data",
                     //? if >=1.21.11
-                    //PPTypedEntityData.codec(EntityType.CODEC)
+                    PPTypedEntityData.codec(EntityType.CODEC)
                     //? if <1.21.11
-                    PPTypedEntityData.codec(PPTypedEntityData.ENTITY_TYPE_CODEC)
+                    //PPTypedEntityData.codec(PPTypedEntityData.ENTITY_TYPE_CODEC)
                     //? if >=1.21.11
-                    //, PPTypedEntityData.streamCodec(EntityType.STREAM_CODEC),false
+                    , PPTypedEntityData.streamCodec(EntityType.STREAM_CODEC),false
             );
 
 

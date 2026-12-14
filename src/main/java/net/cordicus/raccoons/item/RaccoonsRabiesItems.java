@@ -8,13 +8,13 @@ import net.cordicus.raccoons.item.custom.RaccoonHandheldItem;
 import net.cordicus.raccoons.item.custom.RaccoonsRabiesArmorMaterials;
 import net.cordicus.raccoons.porting.PPRegistrar;
 //? if <1.21.4
-import net.minecraft.core.Holder;
+//import net.minecraft.core.Holder;
 import net.minecraft.world.flag.FeatureFlag;
 import net.minecraft.world.flag.FeatureFlags;
 //? if <1.21.11
-import net.minecraft.world.item.ArmorItem;
+//import net.minecraft.world.item.ArmorItem;
 //? if >=1.21.4
-//import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -39,7 +39,7 @@ public class RaccoonsRabiesItems {
     // Yes. I registered it 4 times. What are you gonna do about it
     //? if >=1.21.11 {
 
-    /*public static final Item BANDIT_HOOD = PPRegistrar.registerItem("bandit_hood", settings -> new Item(settings),
+    public static final Item BANDIT_HOOD = PPRegistrar.registerItem("bandit_hood", settings -> new Item(settings),
             new Item.Properties()
                     .humanoidArmor(RaccoonsRabiesArmorMaterials.BANDIT_ARMOUR_MATERIAL, ArmorType.HELMET), CreativeModeTabs.COMBAT);
     public static final Item BANDIT_GAMBESON = PPRegistrar.registerItem("bandit_gambeson", settings -> new Item(settings),
@@ -51,7 +51,7 @@ public class RaccoonsRabiesItems {
     public static final Item BANDIT_BOOTS = PPRegistrar.registerItem("bandit_boots", settings -> new Item(settings),
             new Item.Properties()
                     .humanoidArmor(RaccoonsRabiesArmorMaterials.BANDIT_ARMOUR_MATERIAL, ArmorType.BOOTS), CreativeModeTabs.COMBAT);
-    *///? } else if =1.21.4 {
+    //? } else if =1.21.4 {
     /*public static final Item BANDIT_HOOD = PPRegistrar.registerItem("bandit_hood", settings -> new ArmorItem(RaccoonsRabiesArmorMaterials.BANDIT_ARMOUR_MATERIAL, ArmorType.HELMET, settings),
             new Item.Properties().durability(ArmorType.HELMET.getDurability(RaccoonsRabiesArmorMaterials.BASE_DURABILITY)), CreativeModeTabs.COMBAT);
     public static final Item BANDIT_GAMBESON = PPRegistrar.registerItem("bandit_gambeson", settings -> new ArmorItem(RaccoonsRabiesArmorMaterials.BANDIT_ARMOUR_MATERIAL, ArmorType.CHESTPLATE, settings),
@@ -61,7 +61,7 @@ public class RaccoonsRabiesItems {
     public static final Item BANDIT_BOOTS = PPRegistrar.registerItem("bandit_boots", settings -> new ArmorItem(RaccoonsRabiesArmorMaterials.BANDIT_ARMOUR_MATERIAL, ArmorType.BOOTS, settings),
             new Item.Properties().durability(ArmorType.BOOTS.getDurability(RaccoonsRabiesArmorMaterials.BASE_DURABILITY)), CreativeModeTabs.COMBAT);
     *///? } else if >=1.21.1 {
-    public static final Item BANDIT_HOOD = PPRegistrar.registerItem("bandit_hood", settings -> new ArmorItem(Holder.direct(RaccoonsRabiesArmorMaterials.BANDIT_ARMOUR_MATERIAL), ArmorItem.Type.HELMET, settings),
+    /*public static final Item BANDIT_HOOD = PPRegistrar.registerItem("bandit_hood", settings -> new ArmorItem(Holder.direct(RaccoonsRabiesArmorMaterials.BANDIT_ARMOUR_MATERIAL), ArmorItem.Type.HELMET, settings),
             new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(RaccoonsRabiesArmorMaterials.BASE_DURABILITY)),CreativeModeTabs.COMBAT);
     public static final Item BANDIT_GAMBESON = PPRegistrar.registerItem("bandit_gambeson", settings -> new ArmorItem(Holder.direct(RaccoonsRabiesArmorMaterials.BANDIT_ARMOUR_MATERIAL), ArmorItem.Type.CHESTPLATE, settings),
             new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(RaccoonsRabiesArmorMaterials.BASE_DURABILITY)),CreativeModeTabs.COMBAT);
@@ -69,7 +69,7 @@ public class RaccoonsRabiesItems {
             new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(RaccoonsRabiesArmorMaterials.BASE_DURABILITY)),CreativeModeTabs.COMBAT);
     public static final Item BANDIT_BOOTS = PPRegistrar.registerItem("bandit_boots", settings -> new ArmorItem(Holder.direct(RaccoonsRabiesArmorMaterials.BANDIT_ARMOUR_MATERIAL), ArmorItem.Type.BOOTS, settings),
             new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(RaccoonsRabiesArmorMaterials.BASE_DURABILITY)),CreativeModeTabs.COMBAT);
-    //? } else {
+    *///? } else {
     /*public static final Item BANDIT_HOOD = PPRegistrar.registerItem("bandit_hood", settings -> new ArmorItem(RaccoonsRabiesArmorMaterials.BANDIT_ARMOUR_MATERIAL, ArmorItem.Type.HELMET, settings),
             new Item.Properties(),CreativeModeTabs.COMBAT);
     public static final Item BANDIT_GAMBESON = PPRegistrar.registerItem("bandit_gambeson", settings -> new ArmorItem(RaccoonsRabiesArmorMaterials.BANDIT_ARMOUR_MATERIAL, ArmorItem.Type.CHESTPLATE, settings),
@@ -86,12 +86,14 @@ public class RaccoonsRabiesItems {
     // Raccoon Spawn Egg
     public static final Item RACCOON_SPAWN_EGG = PPRegistrar.registerItem("raccoon_spawn_egg", (settings -> new SpawnEggItem(
             //? if <1.21.11
-            RREntityTypes.RACCOON,
+            //RREntityTypes.RACCOON,
             //? if <=1.21.1
-            Color.ORANGE.darker().getRGB(), Color.ORANGE.darker().darker().getRGB(),
+            //Color.ORANGE.darker().getRGB(), Color.ORANGE.darker().darker().getRGB(),
             settings
-                    //? if >1.21.4
+                    //? if >1.21.4 <26.4
                     //.spawnEgg(RREntityTypes.RACCOON)
+                    //? if >=26.4
+                    .spawns(RREntityTypes.RACCOON)
     )), new Item.Properties(),CreativeModeTabs.SPAWN_EGGS);
 
 

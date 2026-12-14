@@ -1,7 +1,7 @@
 package net.cordicus.raccoons.datagen.model;
 
 //? if >=1.21.4 {
-/*import com.mojang.serialization.Codec;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.cordicus.raccoons.item.component.RaccoonsRabiesComponents;
 import net.fabricmc.api.EnvType;
@@ -35,6 +35,6 @@ public record BabyComponentContent() implements SelectItemModelProperty<Boolean>
         TYPE = Type.create(MapCodec.unit(new BabyComponentContent()), Codec.BOOL);
     }
 }
-*///? } else {
-public class BabyComponentContent {}
-//? }
+//? } else {
+/*public class BabyComponentContent {}
+*///? }

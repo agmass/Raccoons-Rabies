@@ -11,9 +11,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
 //? if >=1.21.4
-//import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntitySpawnReason;
 //? if >=1.21.11
-//import net.minecraft.world.entity.EntityReference;
+import net.minecraft.world.entity.EntityReference;
 //? if >=1.21.1 {
 import net.minecraft.core.component.DataComponents;
 //? }
@@ -22,9 +22,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 //? if >=1.21.11 {
-/*import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.ValueInput;
-*///? }
+//? }
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -57,20 +57,20 @@ public abstract class ItemEntityMixin extends Entity {
                         //? if >1.19
                         ()
                         //? if >1.21.1
-                        //, EntitySpawnReason.CONVERSION
+                        , EntitySpawnReason.CONVERSION
                 );
                 if (raccoon != null) {
                     if (RaccoonsRabiesComponents.RACCOON_DATA.has(stack)) {
                         CompoundTag nbt = RaccoonsRabiesComponents.RACCOON_DATA.get(stack).copyTagWithoutId();
                         if (nbt != null) {
                             //? if <1.21.11 {
-                            raccoon.load(nbt);
+                            /*raccoon.load(nbt);
                             raccoon.readAdditionalSaveData(nbt);
-                            //? } else {
-                            /*ValueInput valueInput = TagValueInput.create(ProblemReporter.DISCARDING, registryAccess(), nbt);
+                            *///? } else {
+                            ValueInput valueInput = TagValueInput.create(ProblemReporter.DISCARDING, registryAccess(), nbt);
                             raccoon.load(valueInput);
 
-                            *///? }
+                            //? }
                         }
                     }
                     if (RaccoonsRabiesComponents.RACCOON_HELD_DATA.has(stack)) {
@@ -81,9 +81,9 @@ public abstract class ItemEntityMixin extends Entity {
                                     , true
                             );
                             //? if <1.21.11
-                            raccoon.setOwnerUUID(UUID.fromString(component.owner()));
+                            //raccoon.setOwnerUUID(UUID.fromString(component.owner()));
                             //? if >=1.21.11
-                            //raccoon.setOwnerReference(EntityReference.of(UUID.fromString(component.owner())));
+                            raccoon.setOwnerReference(EntityReference.of(UUID.fromString(component.owner())));
                         }
                         else {
                             raccoon.setTame(false

@@ -15,7 +15,7 @@ public abstract class HeadFeatureRendererMixin
 {
 
     //? if <=1.21.1 {
-    @WrapOperation(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;"))
+    /*@WrapOperation(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;"))
     private ItemStack raccoonsRabies$renderRaccoonOnHead(LivingEntity instance, EquipmentSlot equipmentSlot, Operation<ItemStack> original) {
         if (RaccoonHandheldItem.hasRaccoonEquipped(instance)) {
             return RaccoonHandheldItem.getRaccoonOnHead(instance);
@@ -23,6 +23,6 @@ public abstract class HeadFeatureRendererMixin
 
         return original.call(instance, equipmentSlot);
     }
-    //? }
+    *///? }
 
 }

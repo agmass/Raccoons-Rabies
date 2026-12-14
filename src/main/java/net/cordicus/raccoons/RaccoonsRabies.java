@@ -12,6 +12,7 @@ import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -49,8 +50,16 @@ public class RaccoonsRabies implements ModInitializer {
 
 
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
-			SpawnRaccoonCommand.register(server.getCommands().getDispatcher(), null);
+			//? if <26.4
+			//SpawnRaccoonCommand.register(server.getCommands().getDispatcher(), null);
 		});
+
+		// Not sure why we didn't do this for every other version. Oh well, Whatever, I'm just maintaining here.
+		//? if >=26.4 {
+		CommandRegistrationCallback.EVENT.register(((dispatcher, buildContext, selection) -> {
+			SpawnRaccoonCommand.register(dispatcher, null);
+		}));
+		//? }
 
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(((entity, source, baseDamageTaken) -> {
 			if (source.getDirectEntity() != null) {

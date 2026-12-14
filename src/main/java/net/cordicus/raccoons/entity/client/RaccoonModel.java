@@ -4,21 +4,21 @@ import net.cordicus.raccoons.RaccoonsRabies;
 import net.cordicus.raccoons.entity.custom.RaccoonEntity;
 import net.cordicus.raccoons.porting.RRIdentifier;
 //? if >=1.21.11
-//import net.minecraft.resources.Identifier;
+import net.minecraft.resources.Identifier;
 //? if <1.21.11
-import net.minecraft.resources.ResourceLocation;
+//import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 //? if <1.21.11
-import software.bernie.geckolib.renderer.GeoRenderer;
+//import software.bernie.geckolib.renderer.GeoRenderer;
 
 //? <26.1 {
-import software.bernie.geckolib.model.GeoModel;
+/*import software.bernie.geckolib.model.GeoModel;
 //? if >=1.21.11
-//import software.bernie.geckolib.renderer.base.GeoRenderState;
-//? } else {
-/*import com.geckolib.model.GeoModel;
+import software.bernie.geckolib.renderer.base.GeoRenderState;
+*///? } else {
+import com.geckolib.model.GeoModel;
 import com.geckolib.renderer.base.GeoRenderState;
-*///? }
+//? }
 
 public class RaccoonModel extends GeoModel<RaccoonEntity> {
 	//AWAKE
@@ -45,36 +45,36 @@ public class RaccoonModel extends GeoModel<RaccoonEntity> {
 
 	@Override
 	//? if <1.21.11
-	public ResourceLocation
+	//public ResourceLocation
 	//? if >=1.21.11
-	//public Identifier
+	public Identifier
 	getModelResource(
 			 //? if <=1.21.1
-			 RaccoonEntity raccoon
+			 //RaccoonEntity raccoon
 			 //? if =1.21.4
 			 //RaccoonEntity raccoon,  @Nullable GeoRenderer<RaccoonEntity> geoRenderer
 			 //? if >=1.21.11
-			 //GeoRenderState raccoon
+			 GeoRenderState raccoon
 	)
 	{
 		//? if  <1.21.11
-		return RRIdentifier.of("geo/raccoon.geo.json").id;
+		//return RRIdentifier.of("geo/raccoon.geo.json").id;
 		//? if >=1.21.11
-		//return RRIdentifier.of("entity/raccoon").id;
+		return RRIdentifier.of("entity/raccoon").id;
 	}
 
 	@Override
 	//? if <1.21.11
-	public ResourceLocation
+	//public ResourceLocation
 	//? if >=1.21.11
-	//public Identifier
+	public Identifier
 	getTextureResource(
 			//? if <=1.21.1
-			RaccoonEntity raccoon
+			//RaccoonEntity raccoon
 			//? if =1.21.4
 			//RaccoonEntity raccoon,  @Nullable GeoRenderer<RaccoonEntity> geoRenderer
 			//? if >=1.21.11
-			//GeoRenderState raccoon
+			GeoRenderState raccoon
 	) {
 		return getRaccoonTexture(raccoon
 			//? if <1.21.11 && >1.21.1
@@ -84,37 +84,37 @@ public class RaccoonModel extends GeoModel<RaccoonEntity> {
 
 	@Override
 	//? if <1.21.11
-	public ResourceLocation
+	//public ResourceLocation
 	//? if >=1.21.11
-	//public Identifier
+	public Identifier
 	getAnimationResource(RaccoonEntity animatable) {
 		//? if <1.21.11
-		return RRIdentifier.of("animations/raccoon.animation.json").id;
+		//return RRIdentifier.of("animations/raccoon.animation.json").id;
 		//? if >=1.21.11
-		//return RRIdentifier.of("entity/raccoon").id;
+		return RRIdentifier.of("entity/raccoon").id;
 	}
 
 
 	//? if <1.21.11
-	public static ResourceLocation
+	//public static ResourceLocation
 	//? if >=1.21.11
-	//public static Identifier
+	public static Identifier
 	getRaccoonTexture(
 			//? if <=1.21.1
-			RaccoonEntity raccoonType
+			//RaccoonEntity raccoonType
 			//? if =1.21.4
 			//RaccoonEntity raccoonType,  @Nullable GeoRenderer<RaccoonEntity> geoRenderer
 			//? if >=1.21.11
-			//GeoRenderState raccoon
+			GeoRenderState raccoon
 	) {
 		//? if >=1.21.11 {
-		/*boolean isSitting = raccoon.getGeckolibData(RaccoonRenderer.isSitting);
+		boolean isSitting = raccoon.getGeckolibData(RaccoonRenderer.isSitting);
 		return switch (raccoon.getGeckolibData(RaccoonRenderer.type).intValue()) {
-		*///? } else {
+		//? } else {
 		
-		boolean isSitting = raccoonType.isInSittingPose();
+		/*boolean isSitting = raccoonType.isInSittingPose();
 		return switch (raccoonType.getRaccoonType()) {
-		//? }
+		*///? }
 
 			case 1 -> {
 				if (isSitting) {

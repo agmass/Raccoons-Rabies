@@ -26,7 +26,7 @@ public class RREntityTypes {
         var key = ResourceKey.create(Registries.ENTITY_TYPE, RRIdentifier.of(path).id);
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type.build(key
             //? if <=1.21.1
-                .toString()
+                //.toString()
         ));
     }
 

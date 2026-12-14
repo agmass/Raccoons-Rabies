@@ -1,10 +1,10 @@
 package net.cordicus.raccoons.porting;
 
 //? if >=26.1 {
-/*import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
- *///? } else {
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-//? }
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+ //? } else {
+/*import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+*///? }
 //? if >1.20.4 {
 //? }
 import net.minecraft.core.Registry;
@@ -31,15 +31,15 @@ public class PPRegistrar {
 
         Block block = blockFactory.apply(properties
                         //? if >=1.21.4 {
-                        /*.setId(keyOfBlock(name))
-                *///? }
+                        .setId(keyOfBlock(name))
+                //? }
         );
 
         if (shouldRegisterItem) {
             registerItem(name, (b)->{return new BlockItem(block, b);}, new Item.Properties()
                             //? if >=1.21.4 {
-                            /*.setId(keyOfItem(name)).useBlockDescriptionPrefix()
-                    *///? }
+                            .setId(keyOfItem(name)).useBlockDescriptionPrefix()
+                    //? }
                     , tab);
         }
 
@@ -61,18 +61,18 @@ public class PPRegistrar {
 
         T item = itemFactory.apply(settings
                         //? if >=1.21.4 {
-                        /*.setId(itemKey)
-                *///? }
+                        .setId(itemKey)
+                //? }
         );
 
         Registry.register(BuiltInRegistries.ITEM, itemKey, item);
 
         if (tab != null) {
             //? if >=26.1 {
-            /*CreativeModeTabEvents.modifyOutputEvent(tab)
-             *///? } else {
-            ItemGroupEvents.modifyEntriesEvent(tab)
-                    //? }
+            CreativeModeTabEvents.modifyOutputEvent(tab)
+             //? } else {
+            /*ItemGroupEvents.modifyEntriesEvent(tab)
+                    *///? }
                     .register((creativeTab) -> {
                         creativeTab.accept(item);
                     });
@@ -83,13 +83,13 @@ public class PPRegistrar {
 
 
     //? if >=1.21.4 {
-    /*private static ResourceKey<Block> keyOfBlock(String name) {
+    private static ResourceKey<Block> keyOfBlock(String name) {
         return ResourceKey.create(Registries.BLOCK, RRIdentifier.of(name).id);
     }
 
     private static ResourceKey<Item> keyOfItem(String name) {
         return ResourceKey.create(Registries.ITEM, RRIdentifier.of(name).id);
     }
-    *///? }
+    //? }
 
 }

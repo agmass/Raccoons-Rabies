@@ -5,13 +5,13 @@ import net.cordicus.raccoons.porting.RRIdentifier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 //? if <1.21.11
-import net.minecraft.Util;
+//import net.minecraft.Util;
 //? if >=1.21.11
-//import net.minecraft.resources.Identifier;
+import net.minecraft.resources.Identifier;
 //? if <1.21.11
-import net.minecraft.resources.ResourceLocation;
+//import net.minecraft.resources.ResourceLocation;
 //? if >=1.21.11
-//import net.minecraft.util.Util;
+import net.minecraft.util.Util;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SmithingTemplateItem;
 import java.util.List;
@@ -42,24 +42,24 @@ public class BanditSmithingTemplateItem extends SmithingTemplateItem {
 
     public BanditSmithingTemplateItem(Component appliesToText, Component ingredientsText
             //? <=1.21.1
-            , Component upgradeText
+            //, Component upgradeText
             , Component baseSlotDescriptionText, Component additionsSlotDescriptionText,
                                       //? if >=1.21.11
-                                      //List<Identifier>
+                                      List<Identifier>
                                       //? if <1.21.11
-                                      List<ResourceLocation>
+                                      //List<ResourceLocation>
                                               emptyBaseSlotTextures,
                                       //? if >=1.21.11
-                                      //List<Identifier>
+                                      List<Identifier>
                                       //? if <1.21.11
-                                      List<ResourceLocation>
+                                      //List<ResourceLocation>
                                               emptyAdditionsSlotTextures, Properties settings) {
         super(appliesToText, ingredientsText
                 //? if <=1.21.1
-                , upgradeText
+                //, upgradeText
                 , baseSlotDescriptionText, additionsSlotDescriptionText,  emptyBaseSlotTextures, emptyAdditionsSlotTextures
                 //? if >1.21.1
-                //, settings
+                , settings
         );
     }
 
@@ -69,18 +69,18 @@ public class BanditSmithingTemplateItem extends SmithingTemplateItem {
                 BANDIT_UPGRADE_TEXT,
                 BANDIT_UPGRADE_ADDITIONS_SLOT_DESCRIPTION_TEXT,
                 //? if <=1.21.1
-                BANDIT_UPGRADE_UPPGRADE_DESCRIPTION_TEXT,
+                //BANDIT_UPGRADE_UPPGRADE_DESCRIPTION_TEXT,
                 getBanditUpgradeEmptyBaseSlotTextures(),
                 getBanditUpgradeEmptyAdditionsSlotTextures()
                 //? if >1.21.1
-                //, settings
+                , settings
         );
     }
 
     //? if >=1.21.11
-    //private static List<Identifier>
+    private static List<Identifier>
     //? if <1.21.11
-    private static List<ResourceLocation>
+    //private static List<ResourceLocation>
     getBanditUpgradeEmptyBaseSlotTextures() {
         return List.of(
                 EMPTY_ARMOR_SLOT_HELMET_TEXTURE.id,
@@ -96,9 +96,9 @@ public class BanditSmithingTemplateItem extends SmithingTemplateItem {
     }
 
     //? if >=1.21.11
-    //private static List<Identifier>
+    private static List<Identifier>
     //? if <1.21.11
-    private static List<ResourceLocation>
+    //private static List<ResourceLocation>
     getBanditUpgradeEmptyAdditionsSlotTextures() {
         return List.of(EMPTY_SLOT_INGOT_TEXTURE.id);
     }

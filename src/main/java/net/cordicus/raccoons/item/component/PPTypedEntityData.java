@@ -8,7 +8,7 @@ import io.netty.buffer.ByteBuf;
 import net.cordicus.raccoons.RaccoonsRabies;
 import net.minecraft.ChatFormatting;
 //? if >=1.21.11
-//import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -28,17 +28,17 @@ import net.minecraft.world.item.component.CustomData;
 //? }
 
 //? if >=1.21.11 {
-/*import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
-*///? }
+//? }
 
 import java.util.UUID;
 import java.util.function.Consumer;
 
 public final class PPTypedEntityData<IdType> {
     //? if <=1.21.4 {
-    public static Codec<EntityType<?>> ENTITY_TYPE_CODEC = BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("id").codec();
-    //? }
+    /*public static Codec<EntityType<?>> ENTITY_TYPE_CODEC = BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("id").codec();
+    *///? }
     final IdType type;
     final CompoundTag tag;
 
@@ -56,19 +56,19 @@ public final class PPTypedEntityData<IdType> {
                 *///? } else {
                 
                 //? if >=1.21.11
-                //return CustomData.COMPOUND_TAG_CODEC
+                return CustomData.COMPOUND_TAG_CODEC
                 //? if <1.21.11
-                return CustomData.CODEC
+                //return CustomData.CODEC
                         .decode(dynamicOps, object).flatMap((pair) -> {
                     CompoundTag compoundTag = ((CompoundTag)pair.getFirst()
                             //? if <=1.21.4
-                            .copyTag()
+                            //.copyTag()
                     ).copy();
                     //? if >=1.21.11
-                    //Tag tag = compoundTag.remove("id");
+                    Tag tag = compoundTag.remove("id");
                     //? if <=1.21.4 {
-                    Tag tag = compoundTag.get("id");
-                    //? }
+                    /*Tag tag = compoundTag.get("id");
+                    *///? }
                     return tag == null ? DataResult.error(() -> "Expected 'id' field in " + String.valueOf(object)) : codec.parse(asNbtOps(dynamicOps), tag).map((objectx) -> Pair.of(new PPTypedEntityData<>(objectx, compoundTag), pair.getSecond()));
                 });
                 //? }
@@ -84,9 +84,9 @@ public final class PPTypedEntityData<IdType> {
                     *///? } else {
                     
                     //? if >=1.21.11
-                    //return CustomData.COMPOUND_TAG_CODEC.encode(compoundTag, dynamicOps, object);
+                    return CustomData.COMPOUND_TAG_CODEC.encode(compoundTag, dynamicOps, object);
                     //? if <1.21.11
-                    return CustomData.CODEC.encode(CustomData.of(compoundTag), dynamicOps, object);
+                    //return CustomData.CODEC.encode(CustomData.of(compoundTag), dynamicOps, object);
                     //? }
                 });
             }

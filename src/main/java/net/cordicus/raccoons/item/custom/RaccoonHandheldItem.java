@@ -1,13 +1,13 @@
 package net.cordicus.raccoons.item.custom;
 
 //? <26.1 {
-import dev.emi.trinkets.api.TrinketComponent;
+/*import dev.emi.trinkets.api.TrinketComponent;
 import dev.emi.trinkets.api.TrinketsApi;
-//? } else {
-/*import eu.pb4.trinkets.api.DefaultTrinketSlots;
+*///? } else {
+import eu.pb4.trinkets.api.DefaultTrinketSlots;
 import eu.pb4.trinkets.api.TrinketsApi;
 import eu.pb4.trinkets.api.TrinketAttachment;
-*///? }
+//? }
 import net.cordicus.raccoons.entity.RREntityTypes;
 import net.cordicus.raccoons.entity.custom.RaccoonEntity;
 import net.cordicus.raccoons.item.RaccoonsRabiesItems;
@@ -26,15 +26,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 //? if >=1.21.4 {
-/*import net.minecraft.core.component.DataComponents;
-*///? }
+import net.minecraft.core.component.DataComponents;
+//? }
 import net.minecraft.world.item.context.UseOnContext;
 //? if >=1.21.11 {
-/*import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.item.component.TooltipDisplay;
-*///? }
+//? }
 import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.Optional;
@@ -82,12 +82,12 @@ public class RaccoonHandheldItem extends Item {
                 CompoundTag nbt = RaccoonsRabiesComponents.RACCOON_DATA.get(context.getItemInHand()).copyTagWithoutId();
                 if (nbt != null) {
                     //? if <1.21.11 {
-                    entity.load(nbt);
+                    /*entity.load(nbt);
                     entity.readAdditionalSaveData(nbt);
-                    //? } else {
-                    /*ValueInput valueInput = TagValueInput.create(ProblemReporter.DISCARDING, entity.registryAccess(),nbt);
+                    *///? } else {
+                    ValueInput valueInput = TagValueInput.create(ProblemReporter.DISCARDING, entity.registryAccess(),nbt);
                     entity.load(valueInput);
-                    *///? }
+                    //? }
                     entity.setPos(spawnLocation.x, spawnLocation.y, spawnLocation.z);
                 }
             }
@@ -172,26 +172,26 @@ public class RaccoonHandheldItem extends Item {
 
     public static boolean hasRaccoonEquipped(LivingEntity livingEntity) {
         //? if <26.1 {
-        Optional<TrinketComponent> trinketComponent = TrinketsApi.getTrinketComponent(livingEntity);
+        /*Optional<TrinketComponent> trinketComponent = TrinketsApi.getTrinketComponent(livingEntity);
         return trinketComponent.map(component -> component.isEquipped(RaccoonsRabiesItems.RACCOON)).orElse(false);
-        //? } else {
-        /*TrinketAttachment trinketComponent = TrinketsApi.getAttachment(livingEntity);
+        *///? } else {
+        TrinketAttachment trinketComponent = TrinketsApi.getAttachment(livingEntity);
         return trinketComponent.isEquipped(RaccoonsRabiesItems.RACCOON);
-        *///? }
+        //? }
     }
 
     public static ItemStack getRaccoonOnHead(LivingEntity livingEntity) {
 
         //? if <26.1 {
-        Optional<TrinketComponent> trinketComponent = TrinketsApi.getTrinketComponent(livingEntity);
+        /*Optional<TrinketComponent> trinketComponent = TrinketsApi.getTrinketComponent(livingEntity);
         return trinketComponent.map(component -> component.getEquipped(RaccoonsRabiesItems.RACCOON).get(0).getB()).orElse(ItemStack.EMPTY);
-        //? } else {
-        /*TrinketAttachment trinketComponent = TrinketsApi.getAttachment(livingEntity);
+        *///? } else {
+        TrinketAttachment trinketComponent = TrinketsApi.getAttachment(livingEntity);
         if (trinketComponent.isEquipped(RaccoonsRabiesItems.RACCOON)) {
             return trinketComponent.getSlotAccess(DefaultTrinketSlots.HEAD_HAT, 0).get();
         }
         return null;
-        *///? }
+        //? }
 
     }
 

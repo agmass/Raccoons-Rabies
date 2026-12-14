@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 //? if <1.21.11
-import net.minecraft.resources.ResourceLocation;
+//import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -17,11 +17,11 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 //? if <26.3 {
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+/*import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-//? } else {
-/*import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-*///? }
+*///? } else {
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+//? }
 
 public class RaccoonsRabiesLootTableModifiers {
 
@@ -46,15 +46,15 @@ public class RaccoonsRabiesLootTableModifiers {
             if (key.equals(STRONGHOLD_CORRIDOR_ID)) {
                 LootPool.Builder poolCorridorBuilder = LootPool.lootPool()
                         //? if >=26.3
-                        //.setRolls(ContextIntProviders.exactly(1))
+                        .setRolls(ContextIntProviders.exactly(1))
                         //? if <26.3
-                        .setRolls(ConstantValue.exactly(1))
+                        //.setRolls(ConstantValue.exactly(1))
                         .when(LootItemRandomChanceCondition.randomChance(0.3f)) // Drop %
                         .add(LootItem.lootTableItem(RaccoonsRabiesItems.BANDIT_UPGRADE))
                         //? if >=26.3
-                        //.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1,1))
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1,1))
                         //? if <26.3
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0f, 1.0f))
+                        //.apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0f, 1.0f))
                         .build());
 
 
@@ -63,15 +63,15 @@ public class RaccoonsRabiesLootTableModifiers {
             if (key.equals(STRONGHOLD_CROSSING_ID)) {
                 LootPool.Builder poolCrossingBuilder = LootPool.lootPool()
                         //? if >=26.3
-                        //.setRolls(ContextIntProviders.exactly(1))
+                        .setRolls(ContextIntProviders.exactly(1))
                         //? if <26.3
-                        .setRolls(ConstantValue.exactly(1))
+                        //.setRolls(ConstantValue.exactly(1))
                         .when(LootItemRandomChanceCondition.randomChance(0.3f)) // Drop %
                         .add(LootItem.lootTableItem(RaccoonsRabiesItems.BANDIT_UPGRADE))
                         //? if >=26.3
-                        //.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1,1))
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1,1))
                         //? if <26.3
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0f, 1.0f))
+                        //.apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0f, 1.0f))
                         .build());
 
                 tableBuilder.pool(poolCrossingBuilder.build());

@@ -1,7 +1,7 @@
 package net.cordicus.raccoons.datagen.model;
 
 //?if >=1.21.4 {
-/*import com.mojang.serialization.Codec;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import net.cordicus.raccoons.item.component.RaccoonHandheldDataComponent;
@@ -40,6 +40,6 @@ public record SkinComponentContent() implements SelectItemModelProperty<Integer>
         TYPE = Type.create(MapCodec.unit(new SkinComponentContent()), Codec.INT);
     }
 }
-*///? } else {
-public class SkinComponentContent {}
-//? }
+//? } else {
+/*public class SkinComponentContent {}
+*///? }
